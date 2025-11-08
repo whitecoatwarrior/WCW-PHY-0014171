@@ -1,0 +1,2619 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxH08_vQhw7nqJCy3igwm70zXI2Mwau8CvcIeXdZMF2dFm9bPfgWtP6En4GQZGKte7c/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_BIO_0016 = [
+    {
+        question: "A pathogen successfully evades innate immune barriers. What fundamental characteristic distinguishes the body's subsequent, targeted defensive action?",
+        options: [
+            "Immediate, universal recognition of all foreign entities.",
+            "Non-specific phagocytic engulfment by all circulating leukocytes.",
+            "Antigen-dependent cellular differentiation and proliferation.",
+            "Broad-spectrum antimicrobial secretion from epithelial surfaces."
+        ],
+        correctAnswer: 2,
+        reasoning: "The third line of defense, or specific immunity, targets particular pathogens based on specific molecules called antigens, and is carried out by B-lymphocytes and T-lymphocytes, which undergo differentiation and proliferation upon activation. This is a core aspect of specific defense mentioned in the textbook theory."
+    },
+    {
+        question: "Which specific immunity type offers temporary, immediate protection without stimulating the recipient's own immune system?",
+        options: [
+            "Natural Active Immunity.",
+            "Artificial Active Immunity.",
+            "Artificial Passive Immunity.",
+            "Natural Adaptive Immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "Artificial Passive Immunity involves receiving pre-formed antibodies, providing immediate but temporary protection, as the recipient's own immune system is not stimulated to produce antibodies. This is mentioned in the textbook theory under Types of Acquired Immunity."
+    },
+    {
+        question: "A newborn, several weeks old, loses its initial protection against a common virus that its mother was immune to. This observed loss of immunity is best explained by the degradation of which protective elements?",
+        options: [
+            "Maternally derived B-lymphocytes.",
+            "Endogenously produced Memory T cells.",
+            "Placentally transferred antibodies.",
+            "Colostrum-induced cellular immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "Natural Passive Immunity, derived from maternal antibodies crossing the placenta, provides temporary protection which lasts only a few weeks as these antibodies are broken down. The textbook theory states that protection is temporary, lasting only a few weeks as antibodies are broken down."
+    },
+    {
+        question: "An individual is exposed to a rapidly acting toxin requiring immediate neutralization. Which immunological approach would provide the quickest therapeutic intervention?",
+        options: [
+            "Vaccination to stimulate de novo antibody synthesis.",
+            "Administration of pre-formed antitoxins.",
+            "Activation of the complement cascade via antigen exposure.",
+            "Enhancement of natural killer cell cytolytic activity."
+        ],
+        correctAnswer: 1,
+        reasoning: "Artificial Passive Immunity, which involves the injection of antibodies (like antitoxins for toxins), provides immediate protection and is used when exposure to a specific disease or toxin has occurred or is likely. This is explicitly stated in the textbook theory as a use case for artificial passive immunity."
+    },
+    {
+        question: "Why does a 'booster' dose for a vaccine result in a more rapid and stronger immune response upon subsequent antigen exposure?",
+        options: [
+            "It directly inactivates remaining circulating antigens.",
+            "It promotes immediate B cell differentiation into plasma cells.",
+            "It ensures the persistence of antigen-presenting cells.",
+            "It enhances the recall potential of memory lymphocytes."
+        ],
+        correctAnswer: 3,
+        reasoning: "A booster dose is given to ensure quicker, long-lasting, and stronger antibody production. This indicates it reinforces the memory component of the immune system, leading to an enhanced secondary response. This is mentioned in the textbook theory under Artificial Active Immunity."
+    },
+    {
+        question: "A cellular immunodeficiency leads to insufficient presentation of microbial antigens via Major Histocompatibility Complex (MHC) proteins. Which immune cell's function would be most directly and profoundly impaired as a result?",
+        options: [
+            "Differentiating B-lymphocytes.",
+            "Phagocytic neutrophils.",
+            "Immunocompetent T-lymphocytes.",
+            "Antibody-secreting plasma cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Macrophages, after digesting microorganisms, display microbial antigens on their surface using MHC proteins, becoming Antigen-Presenting Cells (APCs). This presentation is crucial for activating T cells. Therefore, insufficient MHC presentation would directly impair T-lymphocyte function, as per the textbook theory on T-cell activation."
+    },
+    {
+        question: "Defective Interleukin-1 secretion by macrophages, despite successful phagocytosis, would primarily hinder the initial activation of which specific lymphocyte population?",
+        options: [
+            "B-lymphocytes directly.",
+            "Cytotoxic T cells directly.",
+            "Helper T cells.",
+            "Memory B cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Macrophages secrete interleukin-1, which specifically stimulates Helper T cells as part of the T cell activation process. This direct activation step is mentioned in the textbook theory."
+    },
+    {
+        question: "Upon activation, a specific T-lymphocyte type initiates the destruction of virus-infected body cells by inducing DNA fragmentation. Which T-cell subpopulation is responsible for this mechanism?",
+        options: [
+            "Helper T cells.",
+            "Suppressor T cells.",
+            "Memory T cells.",
+            "Cytotoxic T cells."
+        ],
+        correctAnswer: 3,
+        reasoning: "Cytotoxic T cells, a type of CD8 cell, destroy cancer cells and body cells infected by viruses by secreting cytotoxin, which triggers DNA destruction. This mechanism is detailed in the textbook theory under types of T cells."
+    },
+    {
+        question: "A patient exhibits uncontrolled immune responses long after a pathogen has been cleared. This suggests a potential dysfunction in which regulatory T-cell type?",
+        options: [
+            "Helper T cells.",
+            "Cytotoxic T cells.",
+            "Suppressor T cells.",
+            "Memory T cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Suppressor T cells inhibit T cell proliferation and shut down the immune response once the infection is cleared. A dysfunction would lead to uncontrolled responses. This role is described in the textbook theory."
+    },
+    {
+        question: "What is the primary function of interleukin-2, secreted by Helper T cells, in the context of adaptive immunity?",
+        options: [
+            "Directly neutralizing circulating pathogens.",
+            "Inhibiting macrophage antigen presentation.",
+            "Stimulating lymphocyte division and recruitment.",
+            "Inducing apoptosis in infected host cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Helper T cells secrete interleukin-2, which stimulates cell division of T cells and B cells, thereby recruiting more immune cells. This is a central role described in the textbook theory."
+    },
+    {
+        question: "An individual's B-lymphocytes are unable to effectively produce antibodies despite proper antigen binding. This suggests a potential defect in the co-stimulatory signal provided by which specific cytokine?",
+        options: [
+            "Interferon.",
+            "Cytotoxin.",
+            "Interleukin-1.",
+            "Interleukin-2."
+        ],
+        correctAnswer: 3,
+        reasoning: "B cells bind to antigens via their BCRs, but they are also stimulated by interleukin-2 secreted by Helper T cells to divide and produce plasma cells. If antigen binding occurs but antibody production (via plasma cells) is impaired, it points to a lack of IL-2 co-stimulation. This sequence is explained in the textbook theory on B cell activation."
+    },
+    {
+        question: "What is the primary mechanism by which antibodies contribute to pathogen clearance, beyond direct neutralization?",
+        options: [
+            "Directly lysing infected host cells.",
+            "Activating specific T-lymphocytes for cell-mediated immunity.",
+            "Enhancing phagocytosis and complement system activation.",
+            "Stimulating the production of acute phase proteins."
+        ],
+        correctAnswer: 2,
+        reasoning: "Antibodies bind to specific antigens, forming antigen-antibody complexes. This promotes phagocytosis by macrophages and activation of the complement system, as well as neutralization of toxins. This is outlined in the textbook theory under Antibody function."
+    },
+    {
+        question: "A deficiency in which specific segment of an antibody prevents its appropriate interaction with a target antigen?",
+        options: [
+            "The constant segment of the heavy chain.",
+            "The hinge region between heavy chains.",
+            "The variable segment of both heavy and light chains.",
+            "The C-terminal end of the light chain."
+        ],
+        correctAnswer: 2,
+        reasoning: "The variable segments of both heavy and light chains have different amino acid sequences in each antibody and form the antigen-binding sites. A deficiency here would compromise antigen binding. This is detailed in the textbook theory on antibody structure."
+    },
+    {
+        question: "The thymus gland is crucial for the maturation of which specific type of lymphocyte, enabling its immunocompetence?",
+        options: [
+            "Plasma cells.",
+            "B-lymphocytes.",
+            "Monocytes.",
+            "T-lymphocytes."
+        ],
+        correctAnswer: 3,
+        reasoning: "T-lymphocytes originate from stem cells in bone marrow and mature/differentiate in the thymus gland, becoming immunocompetent. This is clearly stated in the textbook theory regarding T-lymphocytes."
+    },
+    {
+        question: "What distinguishes the outcome of cell-mediated immunity from humoral immunity in terms of direct pathogen handling?",
+        options: [
+            "Humoral immunity primarily targets intracellular pathogens; cell-mediated targets extracellular.",
+            "Cell-mediated immunity directly destroys infected host cells; humoral immunity neutralizes free pathogens.",
+            "Humoral immunity involves direct phagocytosis; cell-mediated relies on complement activation.",
+            "Cell-mediated immunity produces antibodies; humoral immunity produces cytotoxic cells."
+        ],
+        correctAnswer: 1,
+        reasoning: "T-lymphocytes are responsible for cell-mediated immune response, where Cytotoxic T cells destroy infected body cells. B-lymphocytes are responsible for humoral immune response, producing antibodies that circulate and neutralize free pathogens or toxins. This distinction is foundational in the textbook theory."
+    },
+    {
+        question: "If an individual lacks functional CD8 cells, what would be a direct consequence in their immune response?",
+        options: [
+            "Inability to present antigens to Helper T cells.",
+            "Impaired production of circulating antibodies.",
+            "Deficient destruction of virus-infected cells.",
+            "Overactive general inflammatory responses."
+        ],
+        correctAnswer: 2,
+        reasoning: "CD8 cells include Cytotoxic T cells, which are responsible for destroying cancer cells and body cells infected by viruses. A lack of functional CD8 cells would lead to deficient destruction of these infected cells, as per the textbook theory."
+    },
+    {
+        question: "A specific immune response ensures long-term protection, often for life, due to the persistence of which cellular component?",
+        options: [
+            "Plasma clone cells.",
+            "Antigen-presenting cells.",
+            "Memory lymphocytes.",
+            "Circulating antibodies."
+        ],
+        correctAnswer: 2,
+        reasoning: "Active immunity provides long-lasting protection, often for life, due to the body producing its own antibodies and maintaining a pool of memory cells (Memory T cells and Memory B cells) that can quickly respond to re-exposure. This is central to the concept of active immunity in the textbook theory."
+    },
+    {
+        question: "Which molecule, secreted by Helper T cells, directly facilitates the proliferation of both T and B lymphocytes?",
+        options: [
+            "Cytotoxin.",
+            "Interleukin-1.",
+            "Perforin.",
+            "Interleukin-2."
+        ],
+        correctAnswer: 3,
+        reasoning: "Helper T cells secrete interleukin-2, which stimulates cell division of T cells and B cells. This crucial role is described in the textbook theory."
+    },
+    {
+        question: "Monocytes differentiate into tissue macrophages after circulating in the blood. What is a key initial role of these macrophages in the third line of defense?",
+        options: [
+            "Directly producing specific antibodies.",
+            "Secreting perforin to lyse target cells.",
+            "Performing phagocytosis and antigen presentation.",
+            "Maturing into immunocompetent B cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Macrophages perform phagocytosis of microorganisms and then display microbial antigens on their surface using MHC proteins, becoming Antigen-Presenting Cells (APCs). This is described in the textbook theory under the role of monocytes/macrophages."
+    },
+    {
+        question: "What is the primary reason why passive immunity offers only temporary protection?",
+        options: [
+            "The body quickly develops resistance to the foreign antibodies.",
+            "The recipient's immune system actively breaks down the antibodies.",
+            "Memory cells are not generated in the recipient.",
+            "The antibodies are rapidly denatured by host enzymes."
+        ],
+        correctAnswer: 2,
+        reasoning: "Passive immunity provides temporary protection, lasting only a few weeks, as the antibodies received are broken down. The recipient's immune system doesn't generate its own long-term memory. This is explicitly stated in the textbook theory for passive immunity."
+    },
+    {
+        question: "A vaccine fundamentally works by introducing which component to elicit an immune response?",
+        options: [
+            "Pre-formed antibodies.",
+            "Live, virulent pathogens.",
+            "Small amounts of antigen.",
+            "Immunosuppressive compounds."
+        ],
+        correctAnswer: 2,
+        reasoning: "Artificial Active Immunity (Vaccination) is achieved by injecting or orally administering small amounts of antigen (vaccine) to stimulate the body to produce antibodies without causing the full disease. This is from the textbook theory."
+    },
+    {
+        question: "If macrophages were unable to express MHC proteins, what would be the immediate consequence for adaptive immunity?",
+        options: [
+            "B cells would fail to differentiate into plasma cells.",
+            "T cells would not be effectively activated by antigens.",
+            "Antibodies would lose their ability to bind antigens.",
+            "The complement system would remain inactive."
+        ],
+        correctAnswer: 1,
+        reasoning: "Macrophages display microbial antigens on their surface using MHC proteins, becoming Antigen-Presenting Cells (APCs). This antigen presentation is a critical first step for activating T cells. Without MHC expression, T cell activation would be impaired, as stated in the textbook theory."
+    },
+    {
+        question: "Which cells are responsible for the long-term immunological memory required for secondary responses to known pathogens?",
+        options: [
+            "Plasma clone cells.",
+            "Tissue macrophages.",
+            "Memory B and T cells.",
+            "Dendritic cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Memory T Cells and Memory B Cells remain dormant after initial exposure and provide long-term immunity, quickly responding upon re-exposure. This is fundamental to memory in adaptive immunity, as stated in the textbook theory."
+    },
+    {
+        question: "The constant segment of an antibody's polypeptide chain determines its:",
+        options: [
+            "Antigen-binding specificity.",
+            "Overall Y-shape structure.",
+            "Class and effector function.",
+            "Number of antigen-binding sites."
+        ],
+        correctAnswer: 2,
+        reasoning: "The constant segment's amino acid sequence is consistent within an antibody class, implying it determines the antibody's class and thus its effector functions (e.g., complement activation, binding to specific immune cells). The variable segment determines antigen binding. This is inferred from the textbook theory on antibody structure."
+    },
+    {
+        question: "An individual experiences a mild fever and inflammation after vaccination. This systemic response is primarily attributable to the release of which cytokine from activated macrophages?",
+        options: [
+            "Interleukin-2.",
+            "Cytotoxin.",
+            "Interferon.",
+            "Interleukin-1."
+        ],
+        correctAnswer: 3,
+        reasoning: "Macrophages secrete about 100 compounds, including interleukin-1, which promotes general inflammatory responses like fever. This is mentioned in the textbook theory regarding macrophage secretions."
+    },
+    {
+        question: "Which of the following scenarios best exemplifies natural active immunity?",
+        options: [
+            "Receiving antibodies from breast milk.",
+            "Injection with pre-formed antibodies against tetanus.",
+            "Developing immunity after recovering from chickenpox.",
+            "Vaccination against influenza."
+        ],
+        correctAnswer: 2,
+        reasoning: "Natural Active Immunity is obtained as a result of an infection, where the body manufactures its own antibodies upon exposure to an infectious agent. Recovering from chickenpox fits this description, as stated in the textbook theory."
+    },
+    {
+        question: "Cytotoxic T cells employ two main mechanisms to destroy target cells. One involves secreting perforin to create membrane holes. What is the other primary mechanism?",
+        options: [
+            "Directly engulfing the target cell.",
+            "Secreting interleukin-2 to activate B cells.",
+            "Releasing cytotoxin to induce DNA destruction.",
+            "Displaying antigens via MHC to attract macrophages."
+        ],
+        correctAnswer: 2,
+        reasoning: "Cytotoxic T cells destroy cancer cells and body cells infected by viruses by secreting cytotoxin (triggers DNA destruction) or perforin (creates holes in plasma membranes). This is detailed in the textbook theory under Cytotoxic T cells."
+    },
+    {
+        question: "The process of B cell differentiation into plasma cells and memory cells is directly dependent on co-stimulation by antigens and which other critical factor?",
+        options: [
+            "Interleukin-1 from macrophages.",
+            "Cytotoxin from cytotoxic T cells.",
+            "Interleukin-2 from Helper T cells.",
+            "Perforin from natural killer cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Activated B cells divide into plasma clone cells and memory B cells after binding to antigens via their BCRs and being stimulated by interleukin-2 secreted by Helper T cells. This dual activation is crucial according to the textbook theory."
+    },
+    {
+        question: "Which cell type is primarily responsible for the humoral immune response?",
+        options: [
+            "Macrophages.",
+            "T-lymphocytes.",
+            "B-lymphocytes.",
+            "Natural killer cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "B-lymphocytes (B cells) are responsible for humoral (antibody-mediated) immune response. This is clearly stated in the textbook theory."
+    },
+    {
+        question: "If an individual received a vaccination but failed to produce a lasting immune response, which type of immunity would be compromised?",
+        options: [
+            "Natural Passive Immunity.",
+            "Artificial Passive Immunity.",
+            "Natural Active Immunity.",
+            "Artificial Active Immunity."
+        ],
+        correctAnswer: 3,
+        reasoning: "Vaccination is a form of Artificial Active Immunity, which aims to stimulate the body's own immune system to produce long-lasting antibodies and memory. If this fails, artificial active immunity is compromised. This aligns with the textbook theory."
+    },
+    {
+        question: "What is the consequence of perforin action by Cytotoxic T cells?",
+        options: [
+            "Inhibition of viral replication inside cells.",
+            "Creation of pores in the target cell membrane.",
+            "Neutralization of extracellular toxins.",
+            "Stimulation of B cell antibody production."
+        ],
+        correctAnswer: 1,
+        reasoning: "Cytotoxic T cells secrete perforin, which creates holes in plasma membranes, leading to cell lysis/rupture and apoptosis. This is described in the textbook theory."
+    },
+    {
+        question: "A deficiency in which specific type of T-lymphocyte would severely impair the overall adaptive immune response due to a lack of crucial cytokine signaling?",
+        options: [
+            "Cytotoxic T cells.",
+            "Suppressor T cells.",
+            "Helper T cells.",
+            "Memory T cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Helper T cells secrete interleukin-2, which stimulates cell division of both T cells and B cells, effectively coordinating and amplifying the entire adaptive immune response. A deficiency would profoundly impair this. This role is central in the textbook theory."
+    },
+    {
+        question: "Antigens are defined as molecules that:",
+        options: [
+            "Directly activate phagocytic cells without specific recognition.",
+            "Generate antibodies or illicit a specific immune response.",
+            "Serve as energy sources for immune cell proliferation.",
+            "Are exclusively found on the surface of viruses."
+        ],
+        correctAnswer: 1,
+        reasoning: "Antigens are described as 'antibody-generating substances' (or molecules that elicit a specific immune response). This definition is fundamental to specific immunity in the textbook theory."
+    },
+    {
+        question: "Which type of acquired immunity provides immediate, but short-lived, protection to a fetus via placental transfer?",
+        options: [
+            "Natural Active Immunity.",
+            "Artificial Active Immunity.",
+            "Natural Passive Immunity.",
+            "Artificial Passive Immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "Natural Passive Immunity involves antibodies from a mother crossing the placenta to her foetus, protecting the baby until its own immune system matures. This provides immediate, temporary protection, as stated in the textbook theory."
+    },
+    {
+        question: "The transformation of monocytes into tissue macrophages occurs after they:",
+        options: [
+            "Mature in the thymus gland.",
+            "Circulate in the bloodstream for a short period.",
+            "Are activated by interleukin-2.",
+            "Bind directly to a specific antigen."
+        ],
+        correctAnswer: 1,
+        reasoning: "Monocytes are WBCs produced in lymphoid tissues, circulating in blood for 10-20 hours before migrating into tissues to become tissue macrophages. This migration and transformation is outlined in the textbook theory."
+    },
+    {
+        question: "What is the fate of plasma clone cells produced during a humoral immune response?",
+        options: [
+            "They differentiate into memory B cells for long-term immunity.",
+            "They circulate indefinitely, secreting low levels of antibodies.",
+            "They are specialized to secrete large quantities of antibodies for a few days.",
+            "They primarily function as antigen-presenting cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Plasma Clone Cells are specialized to secrete large quantities of antibodies (millions per hour) and live for only a few days. They do not provide long-term memory; that's the role of memory B cells. This is stated in the textbook theory."
+    },
+    {
+        question: "The adaptive immune response is distinct from innate immunity because it:",
+        options: [
+            "Always involves direct cell-to-cell contact for pathogen destruction.",
+            "Produces a rapid, non-specific response to all foreign material.",
+            "Targets particular pathogens based on specific molecular recognition.",
+            "Is primarily mediated by phagocytic cells like neutrophils."
+        ],
+        correctAnswer: 2,
+        reasoning: "The third line of defense, or specific immunity, targets particular pathogens based on specific molecules called antigens, distinguishing it from non-specific defenses. This is a foundational concept in the textbook theory."
+    },
+    {
+        question: "In the context of immunity, what is the significance of colostrum for a newborn?",
+        options: [
+            "It stimulates the baby's active production of T cells.",
+            "It provides artificial passive immunity.",
+            "It transfers maternal antibodies for temporary protection.",
+            "It primes the baby's immune system for future vaccinations."
+        ],
+        correctAnswer: 2,
+        reasoning: "Colostrum (first mammary gland secretion) provides antibodies that are absorbed through the baby's gut, conferring natural passive immunity. This is mentioned in the textbook theory."
+    },
+    {
+        question: "Which component of an antibody's structure is responsible for recognizing and binding to a diverse array of specific antigens?",
+        options: [
+            "The heavy chain constant segment.",
+            "The light chain constant segment.",
+            "The variable segments of both heavy and light chains.",
+            "The disulfide bonds linking the chains."
+        ],
+        correctAnswer: 2,
+        reasoning: "The variable segments have different amino acid sequences in each antibody and form the antigen-binding sites, allowing for specific antigen recognition. This is described in the textbook theory on antibody structure."
+    },
+    {
+        question: "A patient with a congenital lack of a thymus gland would primarily exhibit a severe deficiency in which immune function?",
+        options: [
+            "Production of B-lymphocytes.",
+            "Cell-mediated immune responses.",
+            "Phagocytic activity of macrophages.",
+            "Antibody secretion by plasma cells."
+        ],
+        correctAnswer: 1,
+        reasoning: "T-lymphocytes mature and differentiate in the thymus gland. Therefore, a lack of a thymus would result in severely impaired T-lymphocyte function and thus cell-mediated immune responses. This is a direct consequence based on the textbook theory."
+    },
+    {
+        question: "What is the role of memory T cells upon secondary exposure to the same antigen?",
+        options: [
+            "They directly differentiate into plasma cells to secrete antibodies.",
+            "They become activated and quickly convert into Helper T cells.",
+            "They immediately engulf and digest the pathogen via phagocytosis.",
+            "They suppress the immune response to prevent overreaction."
+        ],
+        correctAnswer: 1,
+        reasoning: "Memory T Cells remain dormant after initial exposure; if the same antigen reappears, they quickly convert into Helper T cells to fight the pathogen. This is part of the long-term memory aspect of immunity, as described in the textbook theory."
+    },
+    {
+        question: "Which acquired immunity type is typically long-lasting and generally more effective, as the body's own immune system is stimulated?",
+        options: [
+            "Passive Immunity.",
+            "Artificial Passive Immunity.",
+            "Active Immunity.",
+            "Natural Passive Immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "Active Immunity stimulates the body's own immune system to produce its own antibodies, takes several days/weeks to build up, and provides long-lasting protection, often for life, and is generally more effective. This is a core definition in the textbook theory."
+    },
+    {
+        question: "If macrophages could phagocytose but not process antigens, which downstream event in adaptive immunity would be most immediately affected?",
+        options: [
+            "Direct B cell activation.",
+            "Interleukin-1 secretion.",
+            "T cell receptor binding.",
+            "Antibody-complement interaction."
+        ],
+        correctAnswer: 2,
+        reasoning: "Macrophages perform phagocytosis, but 'after digestion, they display microbial antigens on their surface using Major Histocompatibility Complex (MHC) proteins, becoming Antigen-Presenting Cells (APCs).' If they cannot process antigens to display them, T cell receptor binding (which occurs when Helper T cells bind to the presented antigen) would be immediately affected. Interleukin-1 secretion might still occur, but without presentation, T cell activation would be compromised. This is based on the T cell activation process in the textbook theory."
+    },
+    {
+        question: "A patient is given antibodies cultured in horses for immediate protection against a toxin. This specific type of immunity is now often avoided in humans due to the preference for:",
+        options: [
+            "Activating the patient's natural killer cells.",
+            "Stimulating the patient's own active immunity.",
+            "Using human-origin antibodies to reduce adverse reactions.",
+            "Administering a live attenuated vaccine instead."
+        ],
+        correctAnswer: 2,
+        reasoning: "Historically, antibodies for artificial passive immunity were cultured in horses, but human-origin antibodies are now preferred for human use due to reduced adverse reactions. This is mentioned in the textbook theory."
+    },
+    {
+        question: "What is the direct consequence of interleukin-1's action on Helper T cells?",
+        options: [
+            "It causes Helper T cells to directly destroy infected cells.",
+            "It stimulates Helper T cells to secrete interleukin-2.",
+            "It prompts Helper T cells to differentiate into plasma cells.",
+            "It inhibits Helper T cell proliferation."
+        ],
+        correctAnswer: 1,
+        reasoning: "Macrophages secrete interleukin-1, which stimulates Helper T cells. Interleukin-1 also prompts Helper T cells to secrete interleukin-2. So, stimulating Helper T cells (to then secrete IL-2) is a direct consequence. This is clearly stated in the textbook theory on T cell activation."
+    },
+    {
+        question: "The specificity of B cells to a particular antigen is primarily mediated by which cell surface component?",
+        options: [
+            "Major Histocompatibility Complex (MHC) proteins.",
+            "T Cell Receptors (TCRs).",
+            "B Cell Receptors (BCRs).",
+            "Interleukin-2 receptors."
+        ],
+        correctAnswer: 2,
+        reasoning: "B cells express specific B Cell Receptors (BCRs) on their surface, allowing them to bind to specific antigens. This is a fundamental aspect of B cell specificity mentioned in the textbook theory."
+    },
+    {
+        question: "What is the critical role of macrophages as Antigen-Presenting Cells (APCs) in initiating the adaptive immune response?",
+        options: [
+            "To produce and secrete antibodies for direct neutralization.",
+            "To display processed microbial antigens on their surface via MHC proteins.",
+            "To directly activate B cells without T cell involvement.",
+            "To synthesize and release large quantities of perforin and cytotoxin."
+        ],
+        correctAnswer: 1,
+        reasoning: "Macrophages become Antigen-Presenting Cells (APCs) by displaying microbial antigens on their surface using Major Histocompatibility Complex (MHC) proteins. This is crucial for T cell activation. This role is detailed in the textbook theory."
+    },
+    {
+        question: "The process where antibodies bind to bacterial toxins, rendering them harmless, is termed:",
+        options: [
+            "Opsonization.",
+            "Cytolysis.",
+            "Neutralization.",
+            "Chemotaxis."
+        ],
+        correctAnswer: 2,
+        reasoning: "Antibodies function by binding to specific antigens, which promotes neutralization of toxins (acting as antitoxins). This is mentioned in the textbook theory on antibody function."
+    },
+    {
+        question: "Which type of acquired immunity would be most effective for long-term protection against a pathogen that an individual might encounter repeatedly throughout life?",
+        options: [
+            "Artificial Passive Immunity.",
+            "Natural Passive Immunity.",
+            "Active Immunity.",
+            "Immediate temporary immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "Active immunity provides long-lasting protection, often for life, and is generally more effective due to the generation of memory cells, making it ideal for repeated encounters. This is a key characteristic described in the textbook theory."
+    },
+    {
+        question: "If an individual's cytotoxic T cells were unable to secrete perforin, what would be a functional consequence?",
+        options: [
+            "Failure to present antigens to Helper T cells.",
+            "Reduced ability to create holes in infected cell membranes.",
+            "Impaired activation of B cells for antibody production.",
+            "Uncontrolled proliferation of suppressor T cells."
+        ],
+        correctAnswer: 1,
+        reasoning: "Perforin creates holes in plasma membranes of target cells, leading to cell lysis. If cytotoxic T cells cannot secrete perforin, their ability to directly lyse infected cells would be reduced. This is stated in the textbook theory."
+    },
+    {
+        question: "The generation of millions of distinct B cell types, each specific for one antigen, occurs primarily through:",
+        options: [
+            "Maturation in the thymus gland.",
+            "Differentiation in the bone marrow.",
+            "Activation by interleukin-1.",
+            "Phagocytic processing of antigens."
+        ],
+        correctAnswer: 1,
+        reasoning: "B-lymphocytes (B cells) differentiate in bone marrow, and millions of B cell types exist, each specific for one antigen. This diversification happens during maturation/differentiation in the bone marrow, as described in the textbook theory."
+    },
+    {
+        question: "What event is critical for the conversion of Memory T cells into Helper T cells upon re-exposure to a pathogen?",
+        options: [
+            "Direct binding of antibodies to the Memory T cell.",
+            "Activation by Interleukin-1 from macrophages.",
+            "The absence of specific antigen presentation.",
+            "Suppression by Cytotoxic T cells."
+        ],
+        correctAnswer: 1,
+        reasoning: "Memory T Cells remain dormant after initial exposure; if the same antigen reappears, they quickly convert into Helper T cells. While the textbook theory doesn't explicitly state the 'trigger' for conversion, it implies antigen re-exposure and the subsequent activation cascade, similar to primary T cell activation involving APCs and IL-1. The question asks for what's 'critical for the conversion'. Helper T cells are activated by IL-1 from macrophages presenting antigens. So, the re-exposure implies the antigen presentation process. Given the options, 'Activation by Interleukin-1 from macrophages' is the most direct trigger for T cell activity in general. Re-reading: 'if the same antigen reappears, they quickly convert into helper T cells to fight the pathogen.' This conversion is part of the rapid secondary response upon antigen re-exposure. The activation of Helper T cells generally involves IL-1 from macrophages. So, to convert into *active* Helper T cells, IL-1 from macrophages presenting the antigen would be critical. This seems to be the best fit."
+    },
+    {
+        question: "Which characteristic is unique to specific immunity, allowing it to provide tailored protection?",
+        options: [
+            "Rapid, non-discriminatory response.",
+            "Ability to activate the complement system.",
+            "Recognition of particular antigens.",
+            "Phagocytic clearance of cellular debris."
+        ],
+        correctAnswer: 2,
+        reasoning: "Specific immunity targets particular pathogens based on specific molecules called antigens, which is its defining characteristic for tailored protection, as stated in the textbook theory."
+    },
+    {
+        question: "If an individual is allergic to horse serum, why is human-origin antibody preferred for passive immunity, especially in emergency situations?",
+        options: [
+            "Human antibodies are more potent and last longer.",
+            "Horse serum can cause severe allergic reactions in humans.",
+            "Human antibodies activate the recipient's active immunity more efficiently.",
+            "Horse serum is less effective at neutralizing toxins."
+        ],
+        correctAnswer: 1,
+        reasoning: "Historically, antibodies were cultured in horses, but human-origin antibodies are now preferred for human use. The underlying reason for this preference (though not explicitly stated as 'allergy' in the provided text) is the reduction of adverse reactions. The option 'Horse serum can cause severe allergic reactions in humans' is a direct consequence of using non-human antibodies, making it the most logical answer within the context of 'preference for human-origin antibodies' from the textbook theory."
+    },
+    {
+        question: "What is the primary function of Cytotoxic T cells in the immune response?",
+        options: [
+            "To produce large amounts of antibodies.",
+            "To present antigens to B cells.",
+            "To destroy virus-infected and cancerous cells.",
+            "To regulate the overall immune response by shutting it down."
+        ],
+        correctAnswer: 2,
+        reasoning: "Cytotoxic T cells (CD8 cells) destroy cancer cells and body cells infected by viruses. This is their primary function described in the textbook theory."
+    },
+    {
+        question: "A patient's immune system shows diminished T cell proliferation. If macrophages are functioning normally, which specific cytokine deficiency might be the underlying cause?",
+        options: [
+            "Interferon.",
+            "Interleukin-2.",
+            "Interleukin-1.",
+            "Cytotoxin."
+        ],
+        correctAnswer: 1,
+        reasoning: "Macrophages secrete interleukin-1 to stimulate Helper T cells. Helper T cells then secrete interleukin-2, which stimulates cell division (proliferation) of T cells and B cells. If macrophages are normal, they're likely producing IL-1. Therefore, a deficiency in IL-2, which directly causes T cell proliferation, would lead to diminished T cell proliferation. This is based on the T cell activation pathway in the textbook theory."
+    },
+    {
+        question: "Which cell type's differentiation occurs in the bone marrow, giving rise to cells capable of producing antibodies?",
+        options: [
+            "T-lymphocytes.",
+            "Monocytes.",
+            "Macrophages.",
+            "B-lymphocytes."
+        ],
+        correctAnswer: 3,
+        reasoning: "B-lymphocytes differentiate in bone marrow and are responsible for the humoral immune response, which involves antibody production. This is explicitly stated in the textbook theory."
+    },
+    {
+        question: "An antibody molecule is composed of how many polypeptide chains?",
+        options: [
+            "One heavy chain and one light chain.",
+            "Two identical heavy chains and two identical light chains.",
+            "Four identical heavy chains.",
+            "Three variable chains and one constant chain."
+        ],
+        correctAnswer: 1,
+        reasoning: "Antibodies consist of four polypeptide chains: two identical heavy chains and two identical light chains. This is a direct structural detail from the textbook theory."
+    },
+    {
+        question: "What is the primary role of Antigens in the specific immune response?",
+        options: [
+            "To inhibit phagocytic cell activity.",
+            "To directly destroy infected host cells.",
+            "To trigger a tailored immune reaction.",
+            "To suppress lymphocyte proliferation."
+        ],
+        correctAnswer: 2,
+        reasoning: "Antigens (antibody-generating substances) are the specific molecules on pathogens that the specific immune response targets. They trigger a tailored immune reaction by activating B and T cells. This is a foundational concept from the textbook theory."
+    },
+    {
+        question: "A significant rise in body temperature (fever) during an infection is partly mediated by a cytokine secreted by which immune cell?",
+        options: [
+            "Helper T cells.",
+            "Cytotoxic T cells.",
+            "B-lymphocytes.",
+            "Macrophages."
+        ],
+        correctAnswer: 3,
+        reasoning: "Macrophages secrete interleukin-1, which promotes general inflammatory responses like fever. This is mentioned in the textbook theory."
+    },
+    {
+        question: "Which process is a characteristic of active immunity but not passive immunity?",
+        options: [
+            "Immediate onset of protection.",
+            "Transfer of pre-formed antibodies.",
+            "Generation of immunological memory.",
+            "Protection lasting only a few weeks."
+        ],
+        correctAnswer: 2,
+        reasoning: "Active immunity stimulates the body's own immune system to produce its own antibodies and results in long-lasting protection, implying the generation of immunological memory, which is absent in passive immunity. This is a key distinguishing feature from the textbook theory."
+    },
+    {
+        question: "What is the direct consequence of cytotoxin secretion by Cytotoxic T cells?",
+        options: [
+            "Enhanced antibody production by plasma cells.",
+            "Inhibition of antigen presentation by APCs.",
+            "Triggering DNA destruction within target cells.",
+            "Stimulation of B cell differentiation."
+        ],
+        correctAnswer: 2,
+        reasoning: "Cytotoxic T cells destroy target cells by secreting cytotoxin, which triggers DNA destruction. This is detailed in the textbook theory."
+    },
+    {
+        question: "The specific activation of T cells by presented antigens is called:",
+        options: [
+            "Humoral immunity.",
+            "Antibody-mediated response.",
+            "Cell-mediated immunity.",
+            "Passive immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "This antigen-specific activation of T cells is called cell-mediated immunity. This is explicitly stated in the textbook theory."
+    },
+    {
+        question: "If an individual lacked functioning Memory B cells, what would be the impact on their immune response to a previously encountered pathogen?",
+        options: [
+            "Antibody production would be entirely absent.",
+            "The primary immune response would be significantly delayed.",
+            "The secondary immune response would resemble a primary response.",
+            "T cell activation would be completely blocked."
+        ],
+        correctAnswer: 2,
+        reasoning: "Memory B cells provide long-term immunity and, if the same antigen re-enters the body, they quickly divide into new plasma cells and memory cells to prevent future attacks. Without them, the rapid, robust secondary response would be compromised, making it resemble a slower primary response. This is inferred from the textbook theory on memory B cells."
+    },
+    {
+        question: "What is the primary role of macrophages in the activation of B-lymphocytes?",
+        options: [
+            "Directly secreting antibodies to stimulate B cells.",
+            "Presenting antigens directly to B cell receptors.",
+            "Secreting interleukin-1 which indirectly aids B cell activation via Helper T cells.",
+            "Phagocytosing antigen-antibody complexes formed by B cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "Macrophages secrete interleukin-1, which activates T cells. Helper T cells then secrete interleukin-2, which activates B cells. Thus, macrophages' role is indirect through IL-1 and T cells. This pathway is described in the textbook theory."
+    },
+    {
+        question: "Which type of immunity is elicited when the body manufactures its own antibodies upon exposure to an infectious agent?",
+        options: [
+            "Artificial Passive Immunity.",
+            "Natural Passive Immunity.",
+            "Artificial Active Immunity.",
+            "Natural Active Immunity."
+        ],
+        correctAnswer: 3,
+        reasoning: "Natural Active Immunity is obtained as a result of an infection, where the body manufactures its own antibodies upon exposure to an infectious agent. This is a direct definition from the textbook theory."
+    },
+    {
+        question: "The Y-shaped structure of an antibody is characterized by:",
+        options: [
+            "Two identical heavy chains and two variable light chains.",
+            "Two constant segments forming the arms, and two variable segments forming the base.",
+            "Two antigen-binding sites, each formed by variable segments of heavy and light chains.",
+            "A single constant heavy chain and three variable light chains."
+        ],
+        correctAnswer: 2,
+        reasoning: "An antibody consists of two heavy and two light chains. The variable segments of both heavy and light chains form the antigen-binding sites, and each antibody typically has two such sites, contributing to its Y-shape functionality. This is derived from the textbook theory on antibody structure."
+    },
+    {
+        question: "If the complement system were to be impaired, what would be a direct consequence of antibody-antigen complex formation?",
+        options: [
+            "Enhanced toxin neutralization.",
+            "Reduced phagocytosis.",
+            "Impaired activation of the complement cascade.",
+            "Increased viral replication."
+        ],
+        correctAnswer: 2,
+        reasoning: "Antibody-antigen complex formation promotes phagocytosis and activation of the complement system. If the complement system itself is impaired, its activation by these complexes would be affected. The question implies the 'consequence' *of the complex formation* in a scenario where complement is impaired. The function of antibodies is to bind antigens, promoting phagocytosis *and* complement activation. If complement is impaired, that pathway is blocked. Therefore, the effect of antibodies leading to complement activation would be lost. This is a conceptual inference from the textbook theory on antibody action."
+    },
+    {
+        question: "What is the primary difference between a monocyte and a tissue macrophage?",
+        options: [
+            "Monocytes perform antigen presentation; macrophages do not.",
+            "Macrophages circulate in blood; monocytes reside in tissues.",
+            "Monocytes are precursors that differentiate into macrophages in tissues.",
+            "Macrophages primarily produce antibodies; monocytes phagocytose."
+        ],
+        correctAnswer: 2,
+        reasoning: "Monocytes are WBCs circulating in blood for 10-20 hours before migrating into tissues to become tissue macrophages. This describes their relationship. This is from the textbook theory."
+    },
+    {
+        question: "Why is active immunity generally considered more effective than passive immunity for long-term protection?",
+        options: [
+            "Active immunity provides immediate antibody transfer.",
+            "Active immunity generates specific memory cells.",
+            "Passive immunity directly targets infected host cells.",
+            "Passive immunity is less susceptible to pathogen mutation."
+        ],
+        correctAnswer: 1,
+        reasoning: "Active immunity provides long-lasting protection, often for life, and is generally more effective, primarily due to the generation of memory cells (Memory B and T cells). This is a key distinction from the textbook theory."
+    },
+    {
+        question: "Which type of immunity is stimulated by injecting or orally administering small amounts of antigen?",
+        options: [
+            "Natural Passive Immunity.",
+            "Artificial Passive Immunity.",
+            "Natural Active Immunity.",
+            "Artificial Active Immunity."
+        ],
+        correctAnswer: 3,
+        reasoning: "Artificial Active Immunity (Vaccination) is achieved by injecting or orally administering small amounts of antigen (vaccine). This is a direct definition from the textbook theory."
+    },
+    {
+        question: "The specific defense mechanism that targets particular pathogens based on surface molecules is also known as:",
+        options: [
+            "Innate immunity.",
+            "Non-specific defense.",
+            "Immune response.",
+            "First line of defense."
+        ],
+        correctAnswer: 2,
+        reasoning: "The specific defense mechanism against pathogens is also known as immune response or specific defense. This is stated in the textbook theory."
+    },
+    {
+        question: "How do antibodies directly contribute to the neutralization of bacterial toxins?",
+        options: [
+            "By binding to specific regions of the toxin, preventing its action.",
+            "By creating pores in the bacterial cell wall, leading to lysis.",
+            "By activating the innate immune system's general antimicrobial peptides.",
+            "By stimulating macrophages to engulf the entire bacterial cell."
+        ],
+        correctAnswer: 0,
+        reasoning: "Antibodies function by binding to specific antigens, which promotes neutralization of toxins (acting as antitoxins). This implies they bind to the toxin itself, rendering it harmless. This is from the textbook theory."
+    },
+    {
+        question: "If an individual experienced a total thymic aplasia, what immune cell would be most profoundly affected in terms of maturation and function?",
+        options: [
+            "B-lymphocytes.",
+            "Macrophages.",
+            "T-lymphocytes.",
+            "Plasma cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "T-lymphocytes originate from stem cells in bone marrow and mature/differentiate in the thymus gland. Thymic aplasia would directly impact T-lymphocyte maturation. This is stated in the textbook theory."
+    },
+    {
+        question: "Which two primary cell types are responsible for carrying out the specific immune response?",
+        options: [
+            "Monocytes and Neutrophils.",
+            "B-lymphocytes and T-lymphocytes.",
+            "Eosinophils and Basophils.",
+            "Natural Killer cells and Macrophages."
+        ],
+        correctAnswer: 1,
+        reasoning: "The specific immune response is carried out by B-lymphocytes (B cells) and T-lymphocytes (T cells), with monocytes (macrophages) playing a crucial role in activation. The question asks for the primary cells carrying out the response. This is stated in the textbook theory."
+    },
+    {
+        question: "A deficiency in which type of T cell would primarily lead to an uncontrolled expansion of other T cells after an infection, potentially causing autoimmunity?",
+        options: [
+            "Helper T cells.",
+            "Cytotoxic T cells.",
+            "Memory T cells.",
+            "Suppressor T cells."
+        ],
+        correctAnswer: 3,
+        reasoning: "Suppressor T cells inhibit T cell proliferation and shut down the immune response once the infection is cleared. A deficiency would lead to uncontrolled proliferation. This is described in the textbook theory."
+    },
+    {
+        question: "What is the characteristic duration of protection provided by passive immunity?",
+        options: [
+            "Life-long.",
+            "Several years.",
+            "A few weeks.",
+            "Indefinite if booster doses are given."
+        ],
+        correctAnswer: 2,
+        reasoning: "Passive immunity provides temporary protection, lasting only a few weeks as antibodies are broken down. This is clearly stated in the textbook theory."
+    },
+    {
+        question: "What is the fate of macrophages after digesting microorganisms and presenting their antigens?",
+        options: [
+            "They undergo apoptosis immediately.",
+            "They secrete antibodies.",
+            "They become Antigen-Presenting Cells (APCs).",
+            "They directly activate B cells without T cell involvement."
+        ],
+        correctAnswer: 2,
+        reasoning: "After digestion, macrophages display microbial antigens on their surface using MHC proteins, becoming Antigen-Presenting Cells (APCs). This is described in the textbook theory."
+    },
+    {
+        question: "Which acquired immunity type relies on the administration of pre-formed antibodies?",
+        options: [
+            "Active immunity.",
+            "Natural active immunity.",
+            "Passive immunity.",
+            "Artificial active immunity."
+        ],
+        correctAnswer: 2,
+        reasoning: "Passive immunity involves receiving pre-formed antibodies from another source. This is a direct definition from the textbook theory."
+    },
+    {
+        question: "The cell-mediated immune response is primarily mediated by:",
+        options: [
+            "Antibodies.",
+            "B-lymphocytes.",
+            "T-lymphocytes.",
+            "Plasma cells."
+        ],
+        correctAnswer: 2,
+        reasoning: "T-lymphocytes (T cells) are responsible for cell-mediated immune response. This is clearly stated in the textbook theory."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Biology ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-BIO-0016';
+let quizData = quizData_WCW_BIO_0016;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-BIO-0016', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-BIO-0016', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-BIO-0016', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_BIO_0016;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_BIO_0016;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_BIO_0016[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_BIO_0016.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
